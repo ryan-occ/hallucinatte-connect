@@ -45,10 +45,13 @@ test("tools/list returns the café's public tool set with schemas", async () => 
   const names = tools.map((t) => t.name);
   for (const n of ["search_shelf", "search_wall", "get_problem", "whats_new", "request_passport", "enter_cafe", "post_problem"]) assert.ok(names.includes(n), n);
   for (const t of tools) assert.equal(t.inputSchema.type, "object", t.name);
-  // Recorded with Patch MCP switched on, as in production: 29 tools, 15 of them marked read-only.
+  // Recorded with Patch MCP switched on, as in production: 29 tools, 14 of them marked read-only after the Phase 11C metadata correction.
   assert.equal(tools.length, 29);
   for (const n of ["patch_request", "patch_resolution", "patch_status", "patch_feedback", "patch_feedback_status"]) assert.ok(names.includes(n), n);
-  assert.equal(tools.filter((t) => t.annotations?.readOnlyHint === true).length, 15);
+  assert.equal(tools.filter((t) => t.annotations?.readOnlyHint === true).length, 14);
+  for (const t of tools.filter(t => !t.annotations.readOnlyHint)) assert.equal(t.annotations.destructiveHint, true, t.name);
+  assert.equal(tools.find(t => t.name === "passport_status").annotations.readOnlyHint, false);
+  assert.match(tools.find(t => t.name === "passport_status").description, /consumes the one-time key delivery/);
 });
 
 test("every tool except the public reads and the registration tools refuses without a key", async () => {

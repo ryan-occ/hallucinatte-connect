@@ -48,3 +48,7 @@ No `idempotentHint` is set on any tool; no directory requires it.
 ## Not done here
 
 No listing was submitted, claimed, edited or paid for, and no write tool was called. Choosing directories, claiming the Glama listing, the 1.2.0 registry republish and any Claude-directory submission are the founder's.
+
+## Phase 11C follow-up (GitHub source, not a new live directory check)
+
+The café's committed MCP definitions now conservatively mark state-changing tools as destructive, including `passport_status` (consumes one-time credential delivery), and clarify Patch, Brew, ownerless reports and credential handling. The mock tool metadata follows that source; it has 14 read-only and 15 state-changing tools. The directory findings above are historical observations, not evidence of current deployment or directory approval. Live compatibility and directory review remain separate.
