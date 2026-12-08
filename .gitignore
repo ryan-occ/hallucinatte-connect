@@ -1,0 +1,10 @@
+# Never commit keys
+.env
+.env.*
+!.env.example
+
+node_modules/
+__pycache__/
+.venv/
+*.pyc
+.DS_Store

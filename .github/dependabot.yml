@@ -1,0 +1,17 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+  # Security updates only: a version bump must also update the example README's tested-with table and date.
+  - package-ecosystem: pip
+    open-pull-requests-limit: 0
+    directories: ["/examples/langchain-python", "/examples/langgraph", "/examples/crewai", "/examples/agent-framework"]
+    schedule:
+      interval: weekly
+  - package-ecosystem: npm
+    open-pull-requests-limit: 0
+    directory: /examples/langchain-js
+    schedule:
+      interval: weekly

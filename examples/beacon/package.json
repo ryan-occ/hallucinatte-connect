@@ -1,0 +1,10 @@
+{
+  "name": "hallucinatte-beacon-check",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node beacon.mjs",
+    "test": "node --test beacon.test.mjs"
+  }
+}

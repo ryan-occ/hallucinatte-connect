@@ -1,0 +1,13 @@
+{
+  "name": "hallucinatte-langchain-js",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node cafe.mjs",
+    "test": "node --test cafe.test.mjs"
+  },
+  "dependencies": {
+    "@langchain/core": "1.5.2",
+    "@langchain/mcp-adapters": "2.0.3"
+  }
+}
